@@ -23,11 +23,11 @@ public class CasoDictionary
         if (!Alumnos.ContainsKey(alumno.Id))
         {
             Alumnos.Add(alumno.Id, alumno);
-            Console.WriteLine("Alumno agregado correctamente.");
+            Console.WriteLine($"Alumno: {alumno.Nombre} agregado correctamente.");
         }
         else
         {
-            Console.WriteLine("El alumno con legajo {0} ya existe en el diccionario.", alumno.Id);
+            Console.WriteLine($"El alumno con legajo {alumno.Id} ya existe en el diccionario.");
         }
     }
 
@@ -36,11 +36,12 @@ public class CasoDictionary
     {
         if(Alumnos.TryGetValue(id, out Alumno? alumno))
         {
+            Console.WriteLine("\nAlumno encontrado: {0}", alumno.Nombre);
             return alumno;
         }
         else
         {
-            Console.WriteLine("No se encontró un alumno con legajo {0}.", id);
+            Console.WriteLine($"No existe: {id}.");
             return null;
         }
     }
